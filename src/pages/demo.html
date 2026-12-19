@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live LingoLens demo: page text and words inside images translated in place.">
+  <title>LingoLens — Live translation demo</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="lingualens://app/start.html" aria-label="Back to the LingoLens start page">
+      <span class="brand-mark" aria-hidden="true">文</span>
+      <span class="brand-copy">
+        <strong>LingoLens</strong>
+        <small>Live translation demo</small>
+      </span>
+    </a>
+    <span class="header-note">Page text + image text, translated in place.</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live demo</p>
+        <h1>Every page.<br>Every sign.<br><em>Your language.</em></h1>
+        <p class="lede">
+          LingoLens reads the page as it loads and rewrites it in your language.
+          It also finds words inside images and places the translation over the original lettering —
+          live, with no copy-paste, no new tabs, and no waiting.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#image-gallery">Jump to the signs</a>
+          <span class="hero-hint">Pick a target language above, then watch this page change.</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Demo tips">
+        <div class="card-kicker">Try this</div>
+        <h2>One lens, three signs.</h2>
+        <p>
+          The café, library, and market signs below are ordinary PNG images. LingoLens reads each
+          sign on this device, translates the lines, and lays the words back over the artwork.
+        </p>
+        <ul class="tip-list">
+          <li><span>1</span> Choose a target language in the translate bar above.</li>
+          <li><span>2</span> Watch the page text change as it loads.</li>
+          <li><span>3</span> Scroll to see the picture text translated in place.</li>
+        </ul>
+        <div class="hero-card-foot">
+          <span class="mini-mark" aria-hidden="true">文</span>
+          <span>Blend mode keeps each sign's own colours.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <p class="eyebrow">Image translation</p>
+        <h2 id="gallery-title">Words that used to hide in pictures.</h2>
+        <p>
+          Large lettering is found with a local OCR model. Each line is translated on its own, then
+          drawn into a box that follows the image as the page resizes or scrolls.
+        </p>
+      </div>
+
+      <div class="gallery" id="image-gallery">
+        <article class="image-card image-card-wide">
+          <figure>
+            <img src="images/coffee-sign.png" width="760" height="440"
+                 alt="A cream sign with the words FRESH COFFEE and EVERY MORNING and a drawing of a cup.">
+            <figcaption>
+              <span class="fig-label">Café</span>
+              <span>A warm corner, open early. The two lines are translated separately.</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="image-card">
+          <figure>
+            <img src="images/library-poster.png" width="760" height="440" loading="lazy"
+                 alt="A dark green poster that reads LIBRARY and OPEN LATE with an open book icon.">
+            <figcaption>
+              <span class="fig-label">Library</span>
+              <span>Light type on a dark ground. The overlay borrows the poster's palette.</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="image-card">
+          <figure>
+            <img src="images/market-card.png" width="760" height="440" loading="lazy"
+                 alt="A terracotta and cream market card reading FARMERS MARKET and SATURDAY 9 TO 2.">
+            <figcaption>
+              <span class="fig-label">Market</span>
+              <span>Bold display type, still readable after the second pass.</span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-split" aria-labelledby="live-title">
+      <div class="split-copy">
+        <p class="eyebrow">Live update</p>
+        <h2 id="live-title">New words show up already translated.</h2>
+        <p>
+          Pages do not stop changing after they load. This card adds a new line every few seconds.
+          LingoLens watches the page, notices the fresh text, and translates it without a refresh.
+        </p>
+        <button class="button button-quiet" id="liveUpdateBtn" type="button">
+          Add a headline now
+        </button>
+      </div>
+
+      <div class="live-card" aria-live="polite">
+        <div class="live-card-head">
+          <span class="card-kicker">Fresh on the page</span>
+          <span class="live-chip"><span class="live-dot" aria-hidden="true"></span> live</span>
+        </div>
+        <div id="liveFeed" class="live-feed">
+          <article class="live-item">
+            <span class="live-time">Now</span>
+            <h3>A new headline arrives.</h3>
+            <p>This first line is part of the page before LingoLens even wakes up.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" aria-labelledby="closing-title">
+      <p class="eyebrow">A calmer way to read the web</p>
+      <h2 id="closing-title">Stay in the words, not the menu.</h2>
+      <p>
+        No popups covering the page, no side-by-side scrolling. Just the original layout with the
+        language you asked for laid over it — page text and picture text alike.
+      </p>
+      <p class="closing-note">Demo imagery was drawn for this project. Image text is read on this device; page text translations use online services.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>LingoLens</span>
+    <span class="footer-dot" aria-hidden="true">·</span>
+    <span>Live page &amp; image translation</span>
+    <span class="footer-dot" aria-hidden="true">·</span>
+    <span>Desktop edition</span>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>

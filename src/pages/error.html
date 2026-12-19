@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LingoLens could not open that page.">
+  <title>LingoLens — Page not opened</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    .error-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .error-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 32px 0 56px;
+    }
+
+    .error-panel {
+      width: min(100%, 700px);
+      padding: 38px 40px 34px;
+      border: 1px solid rgba(225, 212, 191, 0.95);
+      border-radius: 28px;
+      background: rgba(255, 250, 240, 0.82);
+      box-shadow: 0 22px 50px rgba(67, 52, 31, 0.11);
+    }
+
+    .error-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      background: rgba(200, 100, 66, 0.12);
+      color: var(--terracotta);
+    }
+
+    .error-symbol svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .error-title {
+      font-size: clamp(36px, 4.4vw, 52px);
+      margin-bottom: 14px;
+    }
+
+    .error-summary {
+      margin: 0 0 22px;
+      color: #5b5f55;
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .error-address {
+      margin: 0 0 22px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(246, 240, 228, 0.72);
+      color: #4d4c43;
+      font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .error-address[hidden] {
+      display: none;
+    }
+
+    .error-detail {
+      margin: 0 0 26px;
+      color: #8a8272;
+      font-size: 11.5px;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button-secondary {
+      padding: 14px 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.46);
+      color: var(--green);
+    }
+
+    .button-secondary:hover {
+      background: #fffaf0;
+      transform: translateY(-1px);
+    }
+
+    .button[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="start-shell error-shell">
+    <header class="start-header">
+      <a class="brand" href="lingualens://app/start.html" aria-label="Back to the LingoLens start page">
+        <span class="brand-mark" aria-hidden="true">文</span>
+        <span class="brand-name">LingoLens</span>
+      </a>
+      <span class="badge">Page not opened</span>
+    </header>
+
+    <main class="error-main">
+      <section class="error-panel" aria-labelledby="error-title">
+        <span class="error-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 21 19.5H3L12 3.2Z"/><path d="M12 9.6v4.8"/><circle cx="12" cy="16.9" r=".8" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <p class="eyebrow">Couldn't open that page</p>
+        <h1 id="error-title" class="error-title">The door stayed shut.</h1>
+        <p class="error-summary" id="errorSummary">
+          LingoLens could not load that address. Check the spelling, or try another website.
+        </p>
+        <p class="error-address" id="errorAddress" hidden></p>
+        <p class="error-detail" id="errorDetail" hidden></p>
+        <div class="error-actions">
+          <a class="button button-primary" href="lingualens://app/start.html">
+            Go to the start page
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h10M10.5 5.5 15 10l-4.5 4.5"/></svg>
+          </a>
+          <button class="button button-secondary" id="retryBtn" type="button" hidden>Try this address again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="start-footer">
+      <span class="footer-brand"><span class="mini-mark" aria-hidden="true">文</span> LingoLens</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Page &amp; picture translation in one window</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const failedUrl = (params.get('url') || '').trim();
+      const description = (params.get('description') || '').trim();
+      const summary = document.getElementById('errorSummary');
+      const address = document.getElementById('errorAddress');
+      const detail = document.getElementById('errorDetail');
+      const retry = document.getElementById('retryBtn');
+
+      const friendly = (() => {
+        const value = description.toUpperCase();
+        if (value.includes('ERR_NAME_NOT_RESOLVED')) return 'That name could not be resolved. Check the address for a typo.';
+        if (value.includes('ERR_CONNECTION_REFUSED')) return 'The site refused the connection. It may be temporarily unavailable.';
+        if (value.includes('ERR_INTERNET_DISCONNECTED')) return 'This device appears to be offline. Check your connection and try again.';
+        if (value.includes('ERR_CONNECTION_TIMED_OUT') || value.includes('ERR_TIMED_OUT')) return 'The site took too long to answer. It may be busy or unavailable.';
+        if (value.includes('ERR_ADDRESS_UNREACHABLE')) return 'That address could not be reached. Check the network and the address.';
+        return '';
+      })();
+
+      if (friendly) summary.textContent = friendly;
+      if (failedUrl) {
+        address.textContent = failedUrl;
+        address.hidden = false;
+      }
+      if (description) {
+        detail.textContent = `Details: ${description}`;
+        detail.hidden = false;
+      }
+
+      const canRetry = /^https?:\/\//i.test(failedUrl) || /^lingualens:\/\/app\//i.test(failedUrl);
+      if (canRetry) {
+        retry.hidden = false;
+        retry.addEventListener('click', () => {
+          retry.disabled = true;
+          retry.textContent = 'Opening…';
+          window.location.href = failedUrl;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

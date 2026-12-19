@@ -1,0 +1,9 @@
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - electron
+  - sharp
+  - esbuild
+  - tesseract.js
+  - onnxruntime-node
+minimumReleaseAgeExclude:
+  - electron@45.8.1

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LingoLens</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header id="chrome" class="chrome">
+    <div class="tab-strip">
+      <div id="tabList" class="tab-list" role="tablist" aria-label="Open tabs"></div>
+      <button id="newTab" class="tab-new" type="button" title="New tab (Ctrl+T)" aria-label="New tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div class="browser-bar">
+      <div class="brand" title="LingoLens — live page and image translation">
+        <span class="brand-mark" aria-hidden="true">文</span>
+        <span class="brand-copy">
+          <span class="brand-word">LingoLens</span>
+          <span class="brand-sub">desktop translator</span>
+        </span>
+      </div>
+
+      <nav class="nav-buttons" aria-label="Browser navigation">
+        <button id="back" class="icon-button" type="button" title="Back (Alt+Left)" aria-label="Back" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        </button>
+        <button id="forward" class="icon-button" type="button" title="Forward (Alt+Right)" aria-label="Forward" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <button id="reload" class="icon-button" type="button" title="Reload (Ctrl+R)" aria-label="Reload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <button id="home" class="icon-button" type="button" title="LingoLens start page" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        </button>
+      </nav>
+
+      <form id="addressForm" class="address-form" autocomplete="off" novalidate>
+        <span class="address-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/></svg>
+        </span>
+        <input id="address" class="address" type="text" name="address" inputmode="url" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Search or enter a web address" aria-label="Web address">
+        <button id="go" class="go-button" type="submit" title="Open address" aria-label="Open address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="translate-bar">
+      <label class="field target-field" for="targetLang">
+        <span class="field-label">Translate into</span>
+        <select id="targetLang" aria-label="Target language"></select>
+      </label>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <div class="switch-group" role="group" aria-label="Translation features">
+        <label class="switch" title="Translate pages automatically as they load and as new content appears">
+          <input id="autoTranslate" type="checkbox">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Live</span>
+        </label>
+        <label class="switch" title="Translate headings, paragraphs and buttons">
+          <input id="translatePage" type="checkbox">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Page text</span>
+        </label>
+        <label class="switch" title="Read words inside images and put the translation over the original words">
+          <input id="translateImages" type="checkbox">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Images</span>
+        </label>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <label class="field image-lang-field" for="ocrLang">
+        <span class="field-label">Image language</span>
+        <select id="ocrLang" aria-label="Image text language"></select>
+      </label>
+
+      <div class="overlay-field">
+        <span class="field-label">Overlay</span>
+        <div class="segmented" id="overlayStyle" role="radiogroup" aria-label="Image overlay style">
+          <label title="Use the colours found around each line of text"><input type="radio" name="overlayStyle" value="blend"><span>Blend</span></label>
+          <label title="Always use a dark box with light text"><input type="radio" name="overlayStyle" value="dark"><span>Dark</span></label>
+          <label title="Always use a light box with dark text"><input type="radio" name="overlayStyle" value="light"><span>Light</span></label>
+        </div>
+      </div>
+
+      <div class="action-group">
+        <button id="translateBtn" class="button primary" type="button" title="Translate this page now">
+          <span class="spark" aria-hidden="true">✦</span>
+          <span id="translateLabel">Translate page</span>
+        </button>
+        <button id="restoreBtn" class="button ghost" type="button" title="Show the original page and image text" disabled>Original</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-copy">
+        <span id="statusDot" class="status-dot" data-tone="idle" aria-hidden="true"></span>
+        <span id="statusText" class="status-text">Starting LingoLens…</span>
+      </div>
+      <div class="status-side">Page text via Google / MyMemory · image text via Index-Translate (OCR on device)</div>
+    </div>
+  </header>
+
+  <script src="./app.js"></script>
+</body>
+</html>

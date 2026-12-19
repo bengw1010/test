@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Canvas translation test</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body {
+      padding: 18px 28px 28px;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: Arial, "Segoe UI", sans-serif;
+    }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    #manga-page {
+      display: block;
+      width: 720px;
+      height: 480px;
+      max-width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+    #taint { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Canvas translation test</h1>
+  <canvas id="manga-page" width="900" height="600" aria-label="Test manga page"></canvas>
+  <img id="taint" alt="">
+  <script>
+    const canvas = document.getElementById('manga-page');
+    const ctx = canvas.getContext('2d');
+
+    function drawText() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#111827';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 96px Arial, sans-serif';
+      ctx.fillText('FRESH COFFEE', 450, 235);
+      ctx.font = 'bold 72px Arial, sans-serif';
+      ctx.fillText('EVERY MORNING', 450, 360);
+      canvas.dataset.drawn = 'true';
+    }
+
+    const taintImage = document.getElementById('taint');
+    const taintUrl = new URLSearchParams(location.search).get('taint');
+    if (taintUrl) {
+      taintImage.addEventListener('load', () => {
+        ctx.drawImage(taintImage, 0, 0, canvas.width, canvas.height);
+        drawText();
+        canvas.dataset.tainted = 'true';
+      });
+      taintImage.addEventListener('error', () => {
+        drawText();
+        canvas.dataset.taintError = 'true';
+      });
+      taintImage.src = taintUrl;
+    }
+    drawText();
+  </script>
+</body>
+</html>

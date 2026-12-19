@@ -1,0 +1,40 @@
+{
+  "name": "lingualens-desktop",
+  "productName": "LingoLens",
+  "version": "1.0.0",
+  "description": "LingoLens — a stand-alone browser that translates pages live and overlays translations over words inside images.",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "author": "LingoLens",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/translation-fallback.test.mjs && node tests/languages.test.mjs && node tests/e2e.mjs && node tests/multilingual.e2e.mjs && node tests/canvas.e2e.mjs && node tests/manga.e2e.mjs",
+    "test:translation": "node tests/translation-fallback.test.mjs",
+    "test:languages": "node tests/languages.test.mjs",
+    "test:multilingual": "node tests/multilingual.e2e.mjs",
+    "test:canvas": "node tests/canvas.e2e.mjs",
+    "test:manga": "node tests/manga.e2e.mjs",
+    "test:packaged": "node tests/packaged-e2e.mjs",
+    "package": "node scripts/package.mjs",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.23.2",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.1",
+    "playwright": "^1.56.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "sharp",
+      "esbuild"
+    ]
+  }
+}
