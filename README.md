@@ -6,18 +6,26 @@ browser extension, account, or sign-in is needed.
 
 ![LingoLens start screen](docs/screenshot.png)
 
-## Quick start
+## Download and install
 
-1. Double-click **LingoLens-Setup-1.0.0.exe** (in the shared release files or
-   the project's `dist` folder).
+The installer is not stored in this source repository because it is a large
+build artifact. Download it from the [latest GitHub Release](https://github.com/bengw1010/test/releases/latest), or use the direct
+[LingoLens-Setup-1.0.0.exe download](https://github.com/bengw1010/test/releases/download/v1.0.0/LingoLens-Setup-1.0.0.exe).
+
+1. Double-click the downloaded installer.
 2. Follow the installer. It installs per user, so no administrator password is
    needed, and adds **LingoLens** shortcuts to the Desktop and Start Menu.
 3. Launch LingoLens from the shortcut that the installer opens.
 
+No Node.js, browser extension, or other downloads are needed for the installed
+app.
+
 LingoLens is currently unsigned, so Windows SmartScreen may show "Windows
 protected your PC" the first time. Click **More info** then **Run anyway**.
 
-If you have the unpackaged app folder instead, run `LingoLens.exe`.
+The local `dist` folder (where the installer is written when building from
+source) is intentionally ignored by Git. See [Build from source](#build-from-source)
+below to create it yourself.
 
 ## Use it
 
